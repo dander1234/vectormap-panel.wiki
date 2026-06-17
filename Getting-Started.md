@@ -1,0 +1,97 @@
+# Getting Started
+
+This walkthrough exercises every part of the panel using **only built-in Grafana
+data and a public demo tile URL** — no datasource plugin, tile server, or backend
+required.
+
+> Already installed? If not, see [Installation](Installation).
+
+## 0. Add the panel
+
+Create a dashboard and add a panel, or open the bundled provisioned **"Vectormap
+demo"** dashboard. Set the visualization to **Vectormap**. A basemap renders
+immediately — that confirms the plugin loaded.
+
+## 1. Pick a basemap
+
+In panel options, change **Basemap**:
+
+- **OpenStreetMap** — standard street map
+- **CARTO light / dark** — muted basemaps good for data overlays
+- **Esri satellite** — aerial imagery
+- **Blank** — no basemap (just your layers)
+- **Custom XYZ** — paste any raster tile URL containing `{z}/{x}/{y}`
+
+## 2. Add markers from query data
+
+You don't need a real datasource. Add a query on the built-in **TestData**
+datasource, scenario **CSV Content**, and paste:
+
+```
+lat,lng,name,status
+37.7749,-122.4194,San Francisco,up
+34.0522,-118.2437,Los Angeles,down
+40.7128,-74.0060,New York,up
+47.6062,-122.3321,Seattle,degraded
+```
+
+Note the query's **refId** (e.g. `A`). Then go to **Marker layers (from data) →
+Add marker layer**:
+
+- **Query (refId)** — bind the layer to this query. (Leave blank and the layer
+  reads all queries — set it explicitly if you have more than one.)
+- **Lat / Lng fields** — `lat` / `lng`, or leave blank to auto-detect common
+  names (lat/latitude, lng/lon/longitude).
+- **Shape** — circle, square, triangle, diamond, star, cross, or hexagon.
+- **Color mode**:
+  - **Fixed** — one color for all markers.
+  - **By field** — use a Grafana standard field color config.
+  - **Thresholds** — numeric breakpoints map to colors.
+  - **Regex** — match a string field to colors, e.g. on `status`:
+    `down` → red, `degraded` → orange, `up` → green.
+- **Size** — fixed, or scaled by a numeric field.
+
+Click a marker to open its **tooltip**. In the tooltip settings you can
+include/exclude fields by regex, hide empty values, choose a title field, and add
+**templated links** like `https://status.example.com/${name}` — `${name}`
+interpolates the clicked feature's value.
+
+## 3. Add a vector tile layer (public demo endpoint)
+
+Under **Vector tile layers → Add layer**, use MapLibre's public demo tiles — no
+GeoServer needed:
+
+| Option | Value |
+| --- | --- |
+| Tile URL | `https://demotiles.maplibre.org/tiles/{z}/{x}/{y}.pbf` |
+| Source layer | `countries` |
+| Geometry type | `fill` |
+| Tile scheme | `XYZ` |
+
+Click **"Set initial view"** while zoomed out (this endpoint serves zoom 0–6) —
+country polygons render from the vector tiles. Add a second layer with source
+layer `geolines` and geometry `line` to see boundary lines.
+
+For a real **GeoServer GWC** or other **TMS** endpoint, set **Tile scheme = TMS**
+(GeoServer GWC tile URLs are TMS, where the Y axis is flipped).
+
+## 4. Use the on-map layer control
+
+Both marker and tile layers appear in the grouped **layer control** in the
+top-right corner:
+
+- Toggle each layer's **visibility**.
+- Assign a **Group** name to related layers in their layer settings — layers
+  sharing a group are shown together under that heading.
+
+## 5. Parameterize with template variables
+
+Tile/basemap URLs and tile filters accept Grafana **dashboard variables**. For
+example, a tile URL `https://tiles.example.com/{z}/{x}/{y}.pbf?region=${region}`
+re-requests tiles when the `region` variable changes.
+
+## Next steps
+
+- Point a vector tile layer at your own tile server — see the CORS/tile-server
+  notes in [docs/DEPLOY.md](https://github.com/dander1234/vectormap-panel/blob/main/docs/DEPLOY.md#serving-vector-tiles-to-the-browser).
+- Hitting a snag? See [Troubleshooting](Troubleshooting) and the [FAQ](FAQ).

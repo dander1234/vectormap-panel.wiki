@@ -90,6 +90,30 @@ Tile/basemap URLs and tile filters accept Grafana **dashboard variables**. For
 example, a tile URL `https://tiles.example.com/{z}/{x}/{y}.pbf?region=${region}`
 re-requests tiles when the `region` variable changes.
 
+## 6. Select an area (list affected features)
+
+Click **Select area** (top-left), then pick a draw mode:
+
+- **Box** — drag a rectangle.
+- **Lasso** — hold and trace a freehand outline; release to close it. Good for
+  following an irregular run of plant.
+
+Everything inside the shape is listed in a **floating results window** you can
+drag by its title bar and resize from any edge/corner. Features are grouped by
+layer with counts; selected features highlight on the map. Use **Copy** or
+**CSV** to export the list (e.g. affected customers, or fiber/plant segments).
+
+Per-layer control:
+
+- Each tile and marker layer has a **Selectable** toggle in its options (default
+  on). Turn it off to keep a layer on the map but out of selections.
+- A layer must also be **visible** to be selected, so the on-map layer control
+  doubles as a quick include/exclude.
+
+Lines (e.g. plant segments) are included when they **cross** the lasso, not only
+when a vertex is inside it. Selection captures features **rendered at the current
+zoom and position** inside the shape — zoom to the area first for completeness.
+
 ## Next steps
 
 - Point a vector tile layer at your own tile server — see the CORS/tile-server

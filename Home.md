@@ -28,6 +28,8 @@ Plugin ID: `dander1234-vectormap-panel`
   with selectable shapes (circle, square, triangle, diamond, star, cross,
   hexagon) and color by fixed value, field, thresholds, or regex.
 - **Per-layer tooltips** — field include/exclude, title field, templated links.
+- **Select area** — draw a box or freehand lasso to list every feature inside it
+  (lines/plant segments included), in a movable/resizable window with CSV export.
 - **Unified grouped layer control** for both tile and marker layers.
 - **Basemaps** — OpenStreetMap, CARTO light/dark, Esri satellite, blank, custom XYZ.
 - **Grafana template-variable interpolation** in tile/basemap URLs and filters.

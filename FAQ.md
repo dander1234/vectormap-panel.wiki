@@ -41,6 +41,23 @@ XYZ and TMS differ in Y-axis direction. **GeoServer GWC endpoints are TMS.** Mos
 web tile services (and the MapLibre demo tiles) are XYZ. If tiles render in the
 wrong place or not at all, toggle the **Tile scheme** setting.
 
+### How do I get a list of all features in an area (affected customers / plant)?
+
+Use the **Select area** tool (top-left). Choose **Box** (drag a rectangle) or
+**Lasso** (freehand outline), draw it on the map, and a results window lists every
+feature inside, grouped by layer, with **Copy / CSV** export. Each layer has a
+**Selectable** toggle, so you can include some layers (e.g. Plant + Points) and
+exclude others (e.g. ONTs). See
+[Getting Started](Getting-Started#6-select-an-area-list-affected-features).
+
+### Does the area selection capture lines, or only points?
+
+Both. Points are selected when inside the shape; lines (plant/fiber segments) and
+polygons are selected when any vertex is inside **or** the geometry crosses the
+shape — so a plant run passing through your lasso is included even if no vertex
+sits inside it. Note that selection only sees features **rendered at the current
+zoom/viewport**, so zoom to the area first for completeness.
+
 ### Can I draw lines/polygons from a query (not from tiles)?
 
 Not currently. Line/polygon geometry is rendered from **vector tiles** served by

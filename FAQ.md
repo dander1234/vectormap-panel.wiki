@@ -58,6 +58,27 @@ shape — so a plant run passing through your lasso is included even if no verte
 sits inside it. Note that selection only sees features **rendered at the current
 zoom/viewport**, so zoom to the area first for completeness.
 
+### How does the address search box work? Does it use Google?
+
+Type in the **search box** (top-center). It matches your **query data first** —
+any marker layer with an **Address field** set — and shows those instantly. Press
+**Enter** or **Search web** to look the address up with an external **geocoder**.
+The default geocoder is **Nominatim (OpenStreetMap)** — free, no key, but
+rate-limited (~1 req/sec) and asks you to keep OSM attribution. You can switch to
+a **custom** endpoint (your own / a commercial geocoder) or **None** (local only)
+under *Address search* in panel options.
+
+It does **not** use Google: Google's Geocoding API needs a paid key and its terms
+generally forbid showing its results on a non-Google basemap (this plugin uses
+MapLibre/OSM). Point the custom endpoint at Google only if your license permits.
+
+### Why doesn't my address search find a local ONT/customer?
+
+Local search only looks at marker layers that have an **Address field** configured
+(in that layer's options) and that return rows for the current query/time range.
+Set the layer's Address field to the column holding the address, and make sure the
+layer's query (`refId`) actually returns those rows.
+
 ### Can I draw lines/polygons from a query (not from tiles)?
 
 Not currently. Line/polygon geometry is rendered from **vector tiles** served by

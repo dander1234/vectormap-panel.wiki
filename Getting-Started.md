@@ -114,6 +114,11 @@ Lines (e.g. plant segments) are included when they **cross** the lasso, not only
 when a vertex is inside it. Selection captures features **rendered at the current
 zoom and position** inside the shape — zoom to the area first for completeness.
 
+The results table also honors each layer's configured **tooltip links**: add a
+link whose URL references one field (e.g. `https://system/equip/${equipment_id}`)
+and that column's values become clickable in the table. Links that reference
+multiple fields appear in a trailing **Links** column.
+
 ## 7. Search by address, account ID, or equipment ID
 
 Use the search box at the **top-center**. As you type, matching rows from your

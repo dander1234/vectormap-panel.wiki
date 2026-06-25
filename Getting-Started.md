@@ -114,17 +114,23 @@ Lines (e.g. plant segments) are included when they **cross** the lasso, not only
 when a vertex is inside it. Selection captures features **rendered at the current
 zoom and position** inside the shape — zoom to the area first for completeness.
 
-## 7. Search for an address
+## 7. Search by address, account ID, or equipment ID
 
 Use the search box at the **top-center**. As you type, matching rows from your
-query data appear under **From data** — these come from any marker layer whose
-**Address field** is set (in that layer's options, e.g. set it to an ONT's
-`address` column). Pick one and the map flies to it, drops a pin, and shows the
-feature's attributes.
+query data appear under **From data**, each tagged by what matched. A marker layer
+takes part in search when you set any of these in its options to the matching
+column:
 
-To look up an address that isn't in your data, press **Enter** or **Search web**
-to use the external **geocoder** (configured under *Address search* in panel
-options). The **✕** clears the result.
+- **Address field** — e.g. an ONT's `address` (text).
+- **Account ID field** — e.g. a customer `account_id` (numeric).
+- **Equipment ID field** — e.g. an `equipment_id` (numeric).
+
+Pick a result and the map flies to it, drops a pin, and shows the feature's
+attributes. (Make sure your layer's query actually selects those columns.)
+
+For **addresses only**, you can also press **Enter** or **Search web** to use the
+external **geocoder** (configured under *Address search* in panel options).
+Account/equipment lookups are always local. The **✕** clears the result.
 
 Geocoder options (panel options → *Address search*):
 

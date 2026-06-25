@@ -72,12 +72,20 @@ It does **not** use Google: Google's Geocoding API needs a paid key and its term
 generally forbid showing its results on a non-Google basemap (this plugin uses
 MapLibre/OSM). Point the custom endpoint at Google only if your license permits.
 
-### Why doesn't my address search find a local ONT/customer?
+### Can I search by account number or equipment ID, not just address?
 
-Local search only looks at marker layers that have an **Address field** configured
-(in that layer's options) and that return rows for the current query/time range.
-Set the layer's Address field to the column holding the address, and make sure the
-layer's query (`refId`) actually returns those rows.
+Yes. Each marker layer has **Address field**, **Account ID field**, and
+**Equipment ID field** mappings. Set any of them to the matching column and the
+search box matches your typed text against all of them, tagging each result by
+what matched (address / account / equipment). Account and equipment lookups are
+local-only (no geocoder). Make sure the layer's query selects those columns.
+
+### Why doesn't my search find a local ONT/customer?
+
+Local search only looks at marker layers that have a searchable field configured
+(Address / Account ID / Equipment ID in that layer's options) and that return rows
+for the current query/time range. Set the relevant field to the column holding the
+value, and make sure the layer's query (`refId`) actually returns those rows.
 
 ### Can I draw lines/polygons from a query (not from tiles)?
 

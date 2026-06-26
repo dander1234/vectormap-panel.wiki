@@ -75,6 +75,11 @@ layer `geolines` and geometry `line` to see boundary lines.
 For a real **GeoServer GWC** or other **TMS** endpoint, set **Tile scheme = TMS**
 (GeoServer GWC tile URLs are TMS, where the Y axis is flipped).
 
+Click a tile feature to open its **attribute tooltip**. This works even when the
+tiles carry no per-feature id — GeoServer omits the optional MVT feature id by
+default, but the tooltip still renders from the feature's properties. (The
+click-highlight ring only appears when the tile provides an id.)
+
 ## 4. Use the on-map layer control
 
 Both marker and tile layers appear in the grouped **layer control** in the
@@ -136,6 +141,10 @@ attributes. (Make sure your layer's query actually selects those columns.)
 For **addresses only**, you can also press **Enter** or **Search web** to use the
 external **geocoder** (configured under *Address search* in panel options).
 Account/equipment lookups are always local. The **✕** clears the result.
+
+The box's greyed-out hint text is configurable under *Address search → Search box
+placeholder* — word it for your data (e.g. "Find an ONT or account"), or leave it
+blank for the default "Search address or ID…".
 
 Geocoder options (panel options → *Address search*):
 

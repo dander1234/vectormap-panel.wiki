@@ -80,6 +80,12 @@ tiles carry no per-feature id — GeoServer omits the optional MVT feature id by
 default, but the tooltip still renders from the feature's properties. (The
 click-highlight ring only appears when the tile provides an id.)
 
+To get **highlighting** (and exact Select-area de-dup) on GeoServer/idless tiles,
+set the layer's **ID field** to a unique feature property the tile carries — e.g.
+`gid`, `fid`, or your PostGIS primary key. The panel promotes that property to the
+feature id (MapLibre `promoteId`), so clicking and selecting light up the feature.
+Leave it blank when your tiles already include ids.
+
 ## 4. Use the on-map layer control
 
 Both marker and tile layers appear in the grouped **layer control** in the

@@ -94,6 +94,19 @@ top-right corner:
 - Toggle each layer's **visibility**.
 - Assign a **Group** name to related layers in their layer settings — layers
   sharing a group are shown together under that heading.
+- Each **group heading has a checkbox** that shows/hides every layer in the group
+  at once (it shows a mixed/indeterminate state when only some are visible).
+
+### Point label views
+
+A marker layer can offer viewer-selectable **label views**. In the layer's options
+add one or more **Point label views** — each a name plus a data field (e.g.
+`Address → address`, `Account → account_id`). That layer then shows a small
+dropdown in the layer control: pick a view to display the field's value as text
+beside each point, or **Markers** to show just the colored dot (the default). The
+dot and its status color are always kept, so a label view adds text on top rather
+than replacing the point. (Text labels are fetched from a public font CDN, the same
+kind of external dependency as the basemap tiles.)
 
 ## 5. Parameterize with template variables
 

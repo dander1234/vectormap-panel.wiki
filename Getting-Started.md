@@ -48,7 +48,10 @@ Add marker layer**:
   reads all queries — set it explicitly if you have more than one.)
 - **Lat / Lng fields** — `lat` / `lng`, or leave blank to auto-detect common
   names (lat/latitude, lng/lon/longitude).
-- **Shape** — circle, square, triangle, diamond, star, cross, or hexagon.
+- **Marker icon** — click to open a searchable grid of ~36 icons; search by name or
+  keyword (e.g. `vault`, `ont`, `cabinet`). Includes telecom/fiber symbols
+  (handhole, vault, ONT, cabinet, splice closure, pole, splitter, …) plus general
+  and geometric sets. Icons recolor by your color mode just like the shapes did.
 - **Color mode**:
   - **Fixed** — one color for all markers.
   - **By field** — use a Grafana standard field color config.
@@ -105,7 +108,8 @@ top-right corner:
 - Each named group has a **chevron** to collapse/expand its layers — click the
   chevron or the group name to tidy up a busy control.
 - Arrange the control with *Map view → **Organize layer menu***: drag to reorder
-  the categories and the layers within each. This changes the menu's display order
+  the categories and the layers within each, and tick a group's **Collapsed** box to
+  have it start collapsed on load. This changes the menu's display/collapse state
   only (not map draw order, and not which category a layer is in — that's the
   layer's Group field).
 

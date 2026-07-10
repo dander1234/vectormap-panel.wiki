@@ -104,6 +104,10 @@ top-right corner:
   at once (it shows a mixed/indeterminate state when only some are visible).
 - Each named group has a **chevron** to collapse/expand its layers — click the
   chevron or the group name to tidy up a busy control.
+- Arrange the control with *Map view → **Organize layer menu***: drag to reorder
+  the categories and the layers within each. This changes the menu's display order
+  only (not map draw order, and not which category a layer is in — that's the
+  layer's Group field).
 
 ### Point label views
 

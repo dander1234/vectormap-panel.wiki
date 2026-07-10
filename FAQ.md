@@ -11,8 +11,10 @@ from any datasource query.
 
 Geomap loads geospatial overlays as static GeoJSON, re-fetching and re-parsing
 every vertex in the browser on each refresh. Vectormap streams MVT/PBF **vector
-tiles** from a tile server instead, so large datasets stay responsive. It also
-adds a unified grouped layer control, marker shapes, and per-layer tooltip links.
+tiles** from a tile server instead, so large datasets stay responsive. It's also
+built for field/plant work: an organizable grouped layer control, a searchable
+telecom/fiber icon library, switchable point label views, area/line/click selection
+with table export, a distance ruler, and session-only temp markers.
 
 ### Does it need a backend or a separate datasource plugin?
 
@@ -43,12 +45,13 @@ wrong place or not at all, toggle the **Tile scheme** setting.
 
 ### How do I get a list of all features in an area (affected customers / plant)?
 
-Use the **Select area** tool (top-left). Choose **Box** (drag a rectangle) or
-**Lasso** (freehand outline), draw it on the map, and a results window lists every
-feature inside, grouped by layer, with **Copy / CSV** export. Each layer has a
-**Selectable** toggle, so you can include some layers (e.g. Plant + Points) and
-exclude others (e.g. ONTs). See
-[Getting Started](Getting-Started#6-select-an-area-list-affected-features).
+Use the **Select** tool (top-left). Pick **Box**, **Lasso**, **Line**/**Trace** (a
+line that selects what it crosses), or **Pick** (click features one at a time — good
+for cherry-picking, e.g. offline units interspersed with others). A results window
+lists every selected feature, grouped by layer, with **Copy** (a formatted table for
+email/chat) and **CSV** export. Each layer has a **Selectable** toggle, so you can
+include some layers (e.g. Plant + Points) and exclude others (e.g. ONTs). See
+[Getting Started](Getting-Started#6-select-features-list-affected-features).
 
 ### Does the area selection capture lines, or only points?
 
@@ -100,9 +103,16 @@ variables, e.g. `…/{z}/{x}/{y}.pbf?region=${region}`.
 
 ### Why does Grafana say the plugin is unsigned?
 
-It hasn't completed Grafana's community signing yet. Until then, allow it
-explicitly (see [Installation](Installation#allowing-the-unsigned-plugin)). Once
-signed, it loads on any Grafana with no override.
+It's distributed **unsigned** for self-hosting (not through the Grafana plugin
+catalog). Allow it explicitly on your Grafana — see
+[Installation](Installation#allowing-the-unsigned-plugin). That's a one-line setting
+and is expected for a self-hosted plugin.
+
+### Can I measure distance or drop my own markers on the map?
+
+Yes. **Measure** (top-left toolbar) totals a clicked path in both ft/mi and m/km,
+and **Hold** pins a measurement to the map. **Add marker** drops session-only temp
+markers you can name and annotate (note/color/icon). Both clear on page reload.
 
 ### Which Grafana versions are supported?
 

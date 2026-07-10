@@ -1,7 +1,8 @@
 # Installation
 
 Vectormap is a frontend-only panel plugin — there is no backend binary. Install
-it like any panel plugin, then (until it is signed) tell Grafana to allow it.
+it like any panel plugin, then tell Grafana to allow it (it ships **unsigned**, for
+self-hosting).
 
 Plugin ID / folder name: **`dander1234-vectormap-panel`** (the install folder
 must be named exactly this).
@@ -71,8 +72,8 @@ rebuilds on save — just refresh the browser; `plugin.json` changes need a rest
 
 ## Allowing the unsigned plugin
 
-Until the plugin is signed by Grafana, add it to `grafana.ini` (usually
-`/etc/grafana/grafana.ini`):
+The plugin is distributed **unsigned** (self-hosted), so add it to `grafana.ini`
+(usually `/etc/grafana/grafana.ini`) to let Grafana load it:
 
 ```ini
 [plugins]

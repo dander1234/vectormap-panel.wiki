@@ -17,23 +17,37 @@ Plugin ID: `dander1234-vectormap-panel`
   demo tile URL (no backend required).
 - **[Troubleshooting](Troubleshooting)** — the panel is blank, tiles 404, markers
   don't show, CORS errors, and other common issues.
-- **[FAQ](FAQ)** — quick answers about datasources, tile servers, signing, and
-  what the plugin does and doesn't do.
+- **[FAQ](FAQ)** — quick answers about datasources, tile servers, and what the
+  plugin does and doesn't do.
 
 ## What it does
 
 - **Vector tile layers** (MVT/PBF) — tile URL, source layer, geometry/paint,
-  optional MapLibre filter, XYZ or TMS scheme.
+  optional MapLibre filter, XYZ or TMS scheme, and an optional **ID field**
+  (`promoteId`) for highlighting/de-dup on tiles with no feature id. Line layers
+  support **dash styles** (solid/dashed/dotted/dash-dot); point (circle) layers can
+  draw a **library icon** instead of a dot.
 - **Marker layers from query data** (any datasource) — bound per query (`refId`),
-  with selectable shapes (circle, square, triangle, diamond, star, cross,
-  hexagon) and color by fixed value, field, thresholds, or regex.
+  sized by a field, colored by fixed value / field / thresholds / regex, and drawn
+  with a **searchable icon library** (~36 icons incl. telecom/fiber — handhole,
+  vault, ONT, cabinet, splice closure, pole, …).
+- **Point label views** — switch marker layers between the shape and text labels
+  from the data (e.g. address, account id) at view time, with configurable font
+  (style/family/size/color/halo).
 - **Per-layer tooltips** — field include/exclude, title field, templated links.
-- **Select area** — draw a box or freehand lasso to list every feature inside it
-  (lines/plant segments included), in a movable/resizable window with CSV export.
-- **Address search** — jump to an address; matches query data first (a layer's
-  address field), then a geocoder (Nominatim default, or custom).
-- **Unified grouped layer control** for both tile and marker layers.
-- **Basemaps** — OpenStreetMap, CARTO light/dark, Esri satellite, blank, custom XYZ.
+- **Layer control** — one grouped box for tile + marker layers: show/hide, group
+  show/hide (tri-state), collapse groups (with per-group default), a **drag-and-drop
+  organizer** to order categories and layers, and the per-layer label-view picker.
+- **Select features** — **box**, **lasso**, **line**/**trace**, or **Pick** (click
+  features one at a time); results in a movable/resizable window grouped by layer,
+  with **Copy** (formatted table for email/chat) and **CSV** export.
+- **Measure** — a ruler in both imperial + metric; **Hold** pins a measurement to
+  the map.
+- **Temp markers** — drop session-only annotation markers (name/note/color/icon).
+- **Search** — jump to an **address**, **account ID**, or **equipment ID** from
+  query data; addresses can fall back to a geocoder (Nominatim default, or custom).
+- **Basemaps** — OpenStreetMap, CARTO light/dark, Esri satellite, blank, custom XYZ,
+  plus an optional **viewer basemap switcher** (curated list).
 - **Grafana template-variable interpolation** in tile/basemap URLs and filters.
 
 ## Project links

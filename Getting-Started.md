@@ -144,18 +144,29 @@ Tile/basemap URLs and tile filters accept Grafana **dashboard variables**. For
 example, a tile URL `https://tiles.example.com/{z}/{x}/{y}.pbf?region=${region}`
 re-requests tiles when the `region` variable changes.
 
-## 6. Select an area (list affected features)
+## 6. Select features (list affected features)
 
-Click **Select area** (top-left), then pick a draw mode:
+Click **Select area** (top-left), then pick a tool:
 
 - **Box** — drag a rectangle.
-- **Lasso** — hold and trace a freehand outline; release to close it. Good for
-  following an irregular run of plant.
+- **Lasso** — hold and trace a freehand outline; release to close it.
+- **Line** — drag a straight line; selects features it crosses or passes near.
+- **Trace** — freehand a line along a run of plant; same selection rule.
+- **Pick** — click features one at a time to toggle them in/out of the selection.
+  Ideal for cherry-picking, e.g. offline ONTs interspersed with ones you don't
+  want. Click a selected feature again to remove it.
 
-Everything inside the shape is listed in a **floating results window** you can
-drag by its title bar and resize from any edge/corner. Features are grouped by
-layer with counts; selected features highlight on the map. Use **Copy** or
-**CSV** to export the list (e.g. affected customers, or fiber/plant segments).
+Selected features are listed in a **floating results window** you can drag by its
+title bar and resize from any edge/corner. Features are grouped by layer with
+counts; selected features highlight on the map. Use **Copy** or **CSV** to export
+the list (e.g. affected customers, or fiber/plant segments).
+
+## Measure distance
+
+Click **Measure**, then click points along a path. The readout shows the running
+distance in both **ft/mi** and **m/km**, and previews a live segment to the cursor.
+Press **Esc** or **Clear** to reset. The measured line stays anchored to the map as
+you pan and zoom. (Measure and the selection tools are mutually exclusive.)
 
 Per-layer control:
 

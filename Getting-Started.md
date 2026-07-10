@@ -22,6 +22,12 @@ In panel options, change **Basemap**:
 - **Blank** — no basemap (just your layers)
 - **Custom XYZ** — paste any raster tile URL containing `{z}/{x}/{y}`
 
+To let viewers switch basemaps themselves, use **Selectable basemaps (viewer
+switcher)** under *Basemap*: add a curated list of choices (each a label + kind,
+plus a URL for Custom). When it's non-empty, a **Basemap** picker appears in the
+bottom-right of the map and replaces the single Basemap setting above (the first
+choice is the default).
+
 ## 2. Add markers from query data
 
 You don't need a real datasource. Add a query on the built-in **TestData**
@@ -107,6 +113,10 @@ beside each point, or **Markers** to show just the colored dot (the default). Th
 dot and its status color are always kept, so a label view adds text on top rather
 than replacing the point. (Text labels are fetched from a public font CDN, the same
 kind of external dependency as the basemap tiles.)
+
+The label text is **formattable per layer** — once you've added a label view, set
+its **Label size**, **Label color**, **Halo color**, and **Halo width** (blank
+colors follow the dashboard theme).
 
 ## 5. Parameterize with template variables
 

@@ -102,6 +102,8 @@ top-right corner:
   sharing a group are shown together under that heading.
 - Each **group heading has a checkbox** that shows/hides every layer in the group
   at once (it shows a mixed/indeterminate state when only some are visible).
+- Each named group has a **chevron** to collapse/expand its layers — click the
+  chevron or the group name to tidy up a busy control.
 
 ### Point label views
 
@@ -115,8 +117,12 @@ than replacing the point. (Text labels are fetched from a public font CDN, the s
 kind of external dependency as the basemap tiles.)
 
 The label text is **formattable per layer** — once you've added a label view, set
-its **Label size**, **Label color**, **Halo color**, and **Halo width** (blank
-colors follow the dashboard theme).
+its **Font style** (Regular / Bold / Italic), **Font family**, **Label size**,
+**Label color**, **Halo color**, and **Halo width** (blank colors follow the
+dashboard theme). **Bold** greatly improves legibility on busy basemaps. Fonts are
+limited to what the glyph server hosts (the default serves Noto Sans
+Regular/Bold/Italic); to use other typefaces, point *Point labels → Glyph (font)
+server URL* at a self-hosted glyph server and set the layer's font family to match.
 
 ## 5. Parameterize with template variables
 

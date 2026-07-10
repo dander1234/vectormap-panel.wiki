@@ -81,6 +81,12 @@ Click **"Set initial view"** while zoomed out (this endpoint serves zoom 0–6) 
 country polygons render from the vector tiles. Add a second layer with source
 layer `geolines` and geometry `line` to see boundary lines.
 
+Line layers have a **Line style** (solid / dashed / dotted / dash-dot) — to show
+underground vs overhead, make two layers on the same source with a **Filter** on
+the attribute and a different style each. Circle (point) layers have an **Icon**
+option that draws a recolorable library icon (telecom/fiber included) instead of a
+plain dot.
+
 For a real **GeoServer GWC** or other **TMS** endpoint, set **Tile scheme = TMS**
 (GeoServer GWC tile URLs are TMS, where the Y axis is flipped).
 

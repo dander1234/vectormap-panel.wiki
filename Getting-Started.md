@@ -168,7 +168,17 @@ or fiber/plant segments).
 Click **Measure**, then click points along a path. The readout shows the running
 distance in both **ft/mi** and **m/km**, and previews a live segment to the cursor.
 Press **Esc** or **Clear** to reset. The measured line stays anchored to the map as
-you pan and zoom. (Measure and the selection tools are mutually exclusive.)
+you pan and zoom. Click **Hold** to pin the current measurement to the map so it
+stays while you do other things; a toolbar chip shows how many are held and clears
+them. (Measure and the selection tools are mutually exclusive.)
+
+## Temp markers
+
+Click **Add marker**, then click the map to drop a marker. In the resizable
+**Markers** panel, give it a **name**, **note**, **color**, and **icon** (from the
+icon library). Markers appear as an **Annotations** entry in the layer control
+(toggle it like any layer), and clicking a marker on the map shows its note. Markers
+and held measurements are **session-only** — they clear when you reload the page.
 
 Per-layer control:
 

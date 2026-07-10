@@ -158,8 +158,10 @@ Click **Select area** (top-left), then pick a tool:
 
 Selected features are listed in a **floating results window** you can drag by its
 title bar and resize from any edge/corner. Features are grouped by layer with
-counts; selected features highlight on the map. Use **Copy** or **CSV** to export
-the list (e.g. affected customers, or fiber/plant segments).
+counts; selected features highlight on the map. **Copy** puts a formatted table on
+the clipboard — a real grid when pasted into email / Slack / Teams, aligned plain
+text elsewhere — and **CSV** downloads a spreadsheet file (e.g. affected customers,
+or fiber/plant segments).
 
 ## Measure distance
 

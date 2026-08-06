@@ -166,11 +166,17 @@ or fiber/plant segments).
 ## Measure distance
 
 Click **Measure**, then click points along a path. The readout shows the running
-distance in both **ft/mi** and **m/km**, and previews a live segment to the cursor.
-Press **Esc** or **Clear** to reset. The measured line stays anchored to the map as
-you pan and zoom. Click **Hold** to pin the current measurement to the map so it
-stays while you do other things; a toolbar chip shows how many are held and clears
-them. (Measure and the selection tools are mutually exclusive.)
+distance — in **both units** (ft/mi + m/km) or **locked to one** (e.g. always feet,
+so it won't switch to miles). Set the default under *Map tools → Measurement units*,
+or change it live from the dropdown in the measure toolbar. Press **Esc** or
+**Clear** to reset. The measured line stays anchored to the map as you pan and zoom.
+Click **Hold** to pin the current measurement to the map so it stays while you do
+other things; a toolbar chip shows how many are held and clears them. (Measure and
+the selection tools are mutually exclusive.)
+
+**Tip — duplicate a layer:** in *Vector tile layers* / *Marker layers*, each layer
+card has a **copy** button that clones the layer (all settings, named "… (copy)")
+right after it, so you can build a similar layer without re-entering shared info.
 
 ## Temp markers
 
